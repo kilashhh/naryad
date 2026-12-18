@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naryad — Prototype v2.0</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="site-header"><div class="in">
+    <a class="brand" href="index.html"><span class="brand-mark">N</span>Naryad</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="app.html" aria-current="page">Prototype</a>
+      <a href="sa1.html">SA1 · Working Prototype</a>
+      <a href="sa2.html">SA2 · Testing &amp; Development</a>
+      <a href="sa2.html#lab">Test lab</a>
+    </nav>
+  </div></header>
+
+  <main class="app">
+    <div class="app-head">
+      <div>
+        <h1>New work order</h1>
+        <p>Fill in the car, add works and parts. Totals and the mechanic’s pay update as you type.</p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn accent" id="demoBtn">Load demo order</button>
+        <button type="button" class="btn secondary" id="resetBtn">Clear form</button>
+      </div>
+    </div>
+
+    <div class="app-grid">
+      <form id="orderForm" novalidate autocomplete="off">
+        <section class="card">
+          <h2><span class="step">1</span>Client and car</h2>
+          <div class="grid2">
+            <div class="field"><label for="client">Client name <span class="opt">(optional)</span></label>
+              <input id="client" name="client" type="text" placeholder="e.g. Dana Omarova"></div>
+            <div class="field"><label for="phone">Phone <span class="opt">(for the “ready” message)</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="+7 701 555 01 23">
+              <div class="err" data-err="phone"></div></div>
+            <div class="field"><label for="car">Car <span class="opt">(make and model)</span></label>
+              <input id="car" name="car" type="text" placeholder="e.g. Toyota Camry 70"></div>
+            <div class="field"><label for="plate">Licence plate</label>
+              <input id="plate" name="plate" type="text" placeholder="e.g. 777ABC02">
+              <div class="err" data-err="plate"></div></div>
+            <div class="field span2"><label for="vin">VIN <span class="opt">(optional)</span></label>
+              <input id="vin" name="vin" type="text" placeholder="17 characters"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="step">2</span>Mechanic</h2>
+          <div class="field"><label for="mechanic">Who did the work?</label>
+            <select id="mechanic" name="mechanic"></select>
+            <div class="err" data-err="mechanic"></div></div>
+        </section>
+
+        <section class="card">
+          <h2><span class="step">3</span>Works (labour)</h2>
+          <div class="chips" id="chips" aria-label="Quick add"></div>
+          <div class="line-head" aria-hidden="true"><span>Work</span><span>Qty</span><span>Price</span><span>Amount</span><span></span></div>
+          <div class="lines" id="worksLines"></div>
+          <div class="err" data-err="works" style="margin-bottom:8px"></div>
+          <button type="button" class="btn secondary small" id="addWork">+ Add work</button>
+        </section>
+
+        <section class="card">
+          <h2><span class="step">4</span>Parts</h2>
+          <div class="line-head" aria-hidden="true"><span>Part</span><span>Qty</span><span>Price</span><span>Amount</span><span></span></div>
+          <div class="lines" id="partsLines"></div>
+          <button type="button" class="btn secondary small" id="addPart">+ Add part</button>
+        </section>
+      </form>
+
+      <aside class="col-summary">
+        <div class="card summary" aria-live="polite">
+          <h2>Summary</h2>
+          <div class="sum-row"><span>Labour</span><span id="sLabour">0 ₸</span></div>
+          <div class="sum-row"><span>Parts</span><span id="sParts">0 ₸</span></div>
+          <div class="sum-row total"><span>Total</span><span id="sTotal">0 ₸</span></div>
+          <div class="sum-pay"><div>Mechanic pay<small id="sRate">0% of labour</small></div><b id="sPay">0 ₸</b></div>
+          <div class="form-msg" id="formMsg" role="alert"></div>
+          <button type="submit" form="orderForm" class="btn accent block">Save work order</button>
+          <p class="hint">Pay is calculated from labour only. Parts are not part of the mechanic’s share.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" id="records" style="margin-top:8px">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-panel="orders">Work orders (<span id="cntOrders">0</span>)</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="payroll">Mechanic payroll</button>
+      </div>
+
+      <div id="panelOrders">
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>No.</th><th>Date</th><th>Client / car</th><th>Plate</th><th>Mechanic</th><th class="num">Total</th><th>Status</th><th></th></tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+        <p class="small-note">Saved in this browser on this device (version 2.0).</p>
+      </div>
+
+      <div id="panelPayroll" hidden>
+        <div class="panel-tools">
+          <label for="period">Period</label>
+          <select id="period"><option value="today">Today</option><option value="month" selected>This month</option><option value="all">All time</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Mechanic</th><th class="num">Rate</th><th class="num">Orders</th><th class="num">Labour</th><th class="num">Pay</th></tr></thead>
+            <tbody id="payBody"></tbody>
+            <tfoot><tr><td>Total</td><td></td><td class="num" id="payOrders">0</td><td class="num" id="payLabour">0 ₸</td><td class="num" id="payTotal">0 ₸</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="small-note">Pay = labour × rate. Each order keeps the rate that applied when it was saved.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="viewDlg" aria-labelledby="dlgTitle">
+    <div class="dlg-head no-print"><h2 id="dlgTitle">Work order</h2><button type="button" class="icon-btn" id="dlgClose" aria-label="Close">✕</button></div>
+    <div class="dlg-body" id="dlgBody"></div>
+    <div class="dlg-msg no-print">
+      <label for="msgText">“Car is ready” message for the client (you can edit it)</label>
+      <textarea id="msgText" rows="3"></textarea>
+    </div>
+    <div class="dlg-actions no-print">
+      <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+      <button type="button" class="btn secondary" id="copyBtn">Copy message</button>
+      <button type="button" class="btn secondary" id="readyBtn">Mark as ready</button>
+      <button type="button" class="btn secondary" id="printBtn">Print order</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/logic.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naryad — SA2 Testing &amp; Development</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/sheet.css">
+</head>
+<body>
+  <header class="site-header"><div class="in">
+    <a class="brand" href="index.html"><span class="brand-mark">N</span>Naryad</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="app.html">Prototype</a>
+      <a href="sa1.html">SA1 · Working Prototype</a>
+      <a href="sa2.html" aria-current="page">SA2 · Testing &amp; Development</a>
+      <a href="sa2.html#lab">Test lab</a>
+    </nav>
+  </div></header>
+
+  <main class="sheet-page">
+    <div class="sheet-tools">
+      <p>Student details are editable and remembered in this browser.</p>
+      <button type="button" class="btn secondary small" id="printSheet">Print this sheet</button>
+    </div>
+
+    <!-- ================= PAGE 1 ================= -->
+    <article class="sheet">
+      <div class="sheet-top"><span>Farabi International School / Computer Science</span><span>Grades 10–11</span></div>
+      <div class="sheet-head">
+        <div>
+          <p class="kicker">QUARTER PROJECT • 2 / 3</p>
+          <h1>Testing &amp; Development</h1>
+          <p class="sub">Summative Assessment 2 / Student preparation</p>
+        </div>
+        <div class="score-box"><small>MAX SCORE</small><b>15 pts</b></div>
+      </div>
+      <div class="fields">
+        <div class="f"><label for="st1">Student:</label><input class="u-input" id="st1" data-field="student" placeholder="Your full name"></div>
+        <div class="f"><label for="cl1">Class:</label><input class="u-input" id="cl1" data-field="class" placeholder="e.g. 10A"></div>
+        <div class="f"><label for="dt1">Date:</label><input class="u-input" id="dt1" data-field="date"></div>
+        <div class="f wide"><label for="pr1">Project:</label><input class="u-input" id="pr1" data-field="project"></div>
+      </div>
+
+      <div class="note">Goal: test your prototype, find weaknesses and improve it. Ask a classmate to test the saved version from Stage 1. Record real results, including failures. A successful test is useful evidence too.</div>
+      <div class="fields two">
+        <div class="f"><label for="peer">Peer tester:</label><input class="u-input" id="peer" data-field="peer" placeholder="Classmate’s name"></div>
+        <div class="f"><label for="ver">Version tested:</label><input class="u-input" id="ver" data-field="version" data-default="v1.0 (saved original)"></div>
+      </div>
+
+      <h2>A. Test your product</h2>
+      <p class="intro-text">Run at least three different tests: a normal use case, an edge case (unusual or invalid input), and another relevant feature or interaction. Ask the tester to try the product independently.</p>
+      <div class="table-wrap">
+        <table class="t stack">
+          <thead><tr><th class="c-no"></th><th style="width:27%">Test / action</th><th style="width:25%">Expected result</th><th>Actual result (v1.0)</th><th style="width:76px">Pass / Fail</th></tr></thead>
+          <tbody>
+            <tr><td>1.</td><td><b>Normal use.</b> Load the demo order (oil change + brake pads, two parts, mechanic Aidar 40%) and save it.</td><td>Total 25,700 ₸, mechanic pay 4,800 ₸. Saved as WO-0001.</td><td>Labour 12,000 ₸, parts 13,700 ₸, total 25,700 ₸, pay 4,800 ₸. Saved as WO-0001.</td><td><span class="badge pass">Pass</span></td></tr>
+            <tr><td>2.</td><td><b>Edge case.</b> Enter quantity −2 for “Engine oil and filter change” (4,000 ₸) and save.</td><td>The order is rejected with a clear message; nothing is saved.</td><td>The order was saved as WO-0002 with total −8,000 ₸ and mechanic pay −3,200 ₸.</td><td><span class="badge fail">Fail</span></td></tr>
+            <tr><td>3.</td><td><b>Edge case.</b> Press “Save work order” on a completely empty form.</td><td>Rejected: the plate and at least one work are required.</td><td>An empty order WO-0003 was saved: no plate, no works, total 0 ₸.</td><td><span class="badge fail">Fail</span></td></tr>
+            <tr><td>4.</td><td><b>Payroll.</b> Save three orders (two for Aidar, one for Marat), then open Payroll → All time.</td><td>Aidar: 2 orders, pay 14,800 ₸. Marat: 1 order, pay 4,200 ₸. Yerlan: 0.</td><td>Aidar: 2 orders, labour 37,000 ₸, pay 14,800 ₸. Marat: 1 order, pay 4,200 ₸. Yerlan: 0. Footer total 19,000 ₸.</td><td><span class="badge pass">Pass</span></td></tr>
+            <tr><td>5.</td><td><b>Reload.</b> After saving orders, reload the page (F5).</td><td>The saved orders are still in the list.</td><td>The list was empty (“No work orders yet”). All orders were lost.</td><td><span class="badge fail">Fail</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="q">What feedback did your peer give you?</p>
+      <div class="answer">
+        <ul>
+          <li>The form is quick to understand, and the live totals and the Payroll tab are clear.</li>
+          <li>It accepted a negative quantity and an empty order without any warning.</li>
+          <li>After refreshing the page, all the orders disappeared, so it feels unsafe for real work.</li>
+        </ul>
+      </div>
+
+      <p class="q">Which problem or limitation will you prioritize, and why?</p>
+      <div class="answer">
+        <p>First, <b>losing orders on reload</b> (Test 5). A workshop cannot trust a tool that forgets its records, and a lost order also means lost pay data. Second, <b>missing input checks</b> (Tests 2 and 3): a negative quantity silently corrupts the total and the payroll. Both problems come directly from the failed tests and from the peer’s comments, so I fixed them before adding any new feature.</p>
+      </div>
+
+      <ul class="checks">
+        <li><span class="box">✓</span><div>Save the original version and a screenshot, recording or file showing each change.<small>Version 1.0 is kept unchanged in <a href="versions/v1/index.html">versions/v1/</a>. Each change is shown live in the <a href="#lab">test lab</a> below.</small></div></li>
+        <li><span class="box">✓</span><div>If all tests pass, choose a useful improvement based on feedback instead of inventing a bug.<small>Not needed: three of the five tests failed on their own, so both fixes come from real failures.</small></div></li>
+      </ul>
+
+      <div class="sheet-foot"><span>Quarter Project / Student assessment record</span><b>Stage 2 • Page 1 of 2</b></div>
+    </article>
+
+    <!-- ================= PAGE 2 ================= -->
+    <article class="sheet">
+      <div class="sheet-top"><span>Farabi International School / Computer Science</span><span>Grades 10–11</span></div>
+      <div class="sheet-head">
+        <div>
+          <p class="kicker">QUARTER PROJECT • 2 / 3</p>
+          <h1>Testing &amp; Development</h1>
+          <p class="sub">Summative Assessment 2 / Evidence and scoring</p>
+        </div>
+        <div class="score-box"><small>MAX SCORE</small><b>15 pts</b></div>
+      </div>
+      <div class="fields">
+        <div class="f"><label for="st2">Student:</label><input class="u-input" id="st2" data-field="student" placeholder="Your full name"></div>
+        <div class="f"><label for="cl2">Class:</label><input class="u-input" id="cl2" data-field="class" placeholder="e.g. 10A"></div>
+        <div class="f"><label for="dt2">Date:</label><input class="u-input" id="dt2" data-field="date"></div>
+        <div class="f wide"><label for="pr2">Project:</label><input class="u-input" id="pr2" data-field="project"></div>
+      </div>
+
+      <h2>B. Record your improvements</h2>
+      <p class="intro-text">Document at least two meaningful fixes or improvements. Retest each one and record what actually happens. Use extra paper or digital evidence if needed.</p>
+      <div class="table-wrap">
+        <table class="t stack">
+          <thead><tr><th class="c-no"></th><th style="width:28%">Issue / feedback</th><th style="width:36%">Change made</th><th>Retest / actual result (v2.0)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>1.</td>
+              <td>Orders are lost when the page is reloaded (Test 5; peer: “feels unsafe for real work”).</td>
+              <td>Added a storage layer (<span class="code">store</span> in <span class="code">logic.js</span>). Orders and the next order number are saved to the browser’s localStorage after every save, delete or status change, and loaded at start-up. Added a Delete button with confirmation, because the list no longer clears itself on reload. A warning appears if the browser blocks storage.</td>
+              <td>Saved three orders, reloaded with F5: all three orders and the payroll total (19,000 ₸) were still there. The next order was numbered WO-0004. <span class="badge pass">Pass</span></td>
+            </tr>
+            <tr>
+              <td>2.</td>
+              <td>Invalid and empty orders are accepted (Tests 2 and 3; peer: “nothing warned me”).</td>
+              <td>Added <span class="code">validate()</span>, which runs before saving. It requires a plate (5–10 letters or digits, stored in capitals) and at least one work, a whole quantity from 1 to 99, a price of 0 or more, and a phone number of 10–12 digits if one is given. Messages appear next to the faulty field, and the form keeps what the user typed.</td>
+              <td>Quantity −2: “Quantity must be a whole number from 1 to 99.” and nothing saved. Empty form: “Enter the car’s licence plate.” and “Add at least one work.” and nothing saved. Plate “A!” and phone “123” were rejected as well. <span class="badge pass">Pass</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">Pre-defense: show your test records, peer feedback and before/after evidence. Run the improved version and demonstrate the changes. Failed retests may be recorded honestly.</div>
+      <div class="links no-print">
+        <a class="btn small" href="versions/v1/index.html">Open v1.0 (before)</a>
+        <a class="btn small" href="app.html">Open v2.0 (after)</a>
+        <a class="btn small accent" href="#lab">Run the live test lab</a>
+      </div>
+
+      <h2>Teacher assessment / Leave blank until the defense</h2>
+      <div class="table-wrap">
+        <table class="t rubric">
+          <thead><tr><th style="width:21%">Criterion</th><th>Evidence required for full marks</th><th style="width:56px">Max</th><th style="width:84px">Awarded</th></tr></thead>
+          <tbody>
+            <tr><td>Test cases</td><td>1 per distinct, relevant test (up to 3).</td><td>3</td><td></td></tr>
+            <tr><td>Test documentation</td><td>1 per test with expected result, actual result and correct Pass/Fail status.</td><td>3</td><td></td></tr>
+            <tr><td>Analysis</td><td>1: identifies a real limitation; 1: explains its priority using feedback or results.</td><td>2</td><td></td></tr>
+            <tr><td>Fixes / improvements</td><td>Up to 2 per change: 1 for relevant implementation; 1 for evidence of the change.</td><td>4</td><td></td></tr>
+            <tr><td>Verification</td><td>1 per documented retest (up to 2); 1 for live verification of an improvement.</td><td>3</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-style:italic;color:var(--muted);margin:4px 0 0;font-size:.9rem">Scoring: award partial marks for partial evidence; 0 if no evidence.</p>
+      <div class="total-bar"><span>TOTAL SCORE</span><span>________ / 15</span></div>
+      <p class="q">Teacher feedback / next steps:</p>
+      <div class="blank-line"></div><div class="blank-line"></div>
+      <div class="sig"><span>Teacher initials: <i></i></span><span>Assessment date: <i></i></span></div>
+
+      <div class="sheet-foot"><span>Quarter Project / Student assessment record</span><b>Stage 2 • Page 2 of 2</b></div>
+    </article>
+
+    <!-- ================= LIVE TEST LAB ================= -->
+    <section class="lab" id="lab">
+      <h2>Test lab: live verification</h2>
+      <p>These tests run in your browser right now, on the original code (v1.0) and on the improved code (v2.0). Nothing here is a screenshot.</p>
+      <button type="button" class="btn small" id="labRun" style="margin-bottom:14px">Run all tests again</button>
+      <div id="labResults"></div>
+      <p class="hint">Test 5 here checks the storage layer directly. The real reload test was also done by hand in the app (see page 1 and page 2 above).</p>
+    </section>
+  </main>
+
+  <script src="versions/v1/logic.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/sheet.js"></script>
+  <script src="js/lab.js"></script>
+</body>
+</html>

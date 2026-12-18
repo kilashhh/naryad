@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naryad — SA1 Working Prototype</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/sheet.css">
+</head>
+<body>
+  <header class="site-header"><div class="in">
+    <a class="brand" href="index.html"><span class="brand-mark">N</span>Naryad</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Overview</a>
+      <a href="app.html">Prototype</a>
+      <a href="sa1.html" aria-current="page">SA1 · Working Prototype</a>
+      <a href="sa2.html">SA2 · Testing &amp; Development</a>
+      <a href="sa2.html#lab">Test lab</a>
+    </nav>
+  </div></header>
+
+  <main class="sheet-page">
+    <div class="sheet-tools">
+      <p>Student details are editable and remembered in this browser.</p>
+      <button type="button" class="btn secondary small" id="printSheet">Print this sheet</button>
+    </div>
+
+    <!-- ================= PAGE 1 ================= -->
+    <article class="sheet">
+      <div class="sheet-top"><span>Farabi International School / Computer Science</span><span>Grades 10–11</span></div>
+      <div class="sheet-head">
+        <div>
+          <p class="kicker">QUARTER PROJECT • 1 / 3</p>
+          <h1>Working Prototype</h1>
+          <p class="sub">Summative Assessment 1 / Student preparation</p>
+        </div>
+        <div class="score-box"><small>MAX SCORE</small><b>15 pts</b></div>
+      </div>
+      <div class="fields">
+        <div class="f"><label for="st1">Student:</label><input class="u-input" id="st1" data-field="student" placeholder="Your full name"></div>
+        <div class="f"><label for="cl1">Class:</label><input class="u-input" id="cl1" data-field="class" placeholder="e.g. 10A"></div>
+        <div class="f"><label for="dt1">Date:</label><input class="u-input" id="dt1" data-field="date"></div>
+        <div class="f wide"><label for="pr1">Project:</label><input class="u-input" id="pr1" data-field="project"></div>
+      </div>
+
+      <div class="note">Goal: build a first working version (MVP). Your main feature must work; the product does not need to look finished. Complete these sheets and bring your project to the pre-defense.</div>
+
+      <h2>A. Define your project</h2>
+      <p class="q">1. What problem does your product solve? What is its purpose?</p>
+      <div class="answer">
+        <p>Small car workshops with one to five bays still record jobs in a notebook, an Excel file or a WhatsApp chat. Writing one work order takes several minutes, totals are added up by hand, and each mechanic’s pay is recalculated at the end of the month. This causes arithmetic mistakes and arguments about who earned what.</p>
+        <p>Naryad lets a workshop create a complete work order in under a minute. The total and the mechanic’s pay are calculated automatically, so the numbers are right the first time.</p>
+      </div>
+
+      <p class="q">2. Who will use it, and why would they need it?</p>
+      <div class="answer">
+        <p><b>Workshop owners and administrators</b> are the main users. They need correct totals, a searchable record of every job and a payroll they can trust. They usually find systems such as 1C too heavy and too expensive for a three-person workshop.</p>
+        <p><b>Mechanics</b> need transparent pay: they can see which jobs counted towards their share. <b>Clients</b> benefit indirectly, because they receive an itemised order and a clear “your car is ready” message instead of a phone call.</p>
+      </div>
+
+      <p class="q">3. List three planned features. Mark the essential feature with a star.</p>
+      <div class="answer">
+        <ol class="feat">
+          <li>Work order builder: client, car, works and parts, with automatic total and mechanic pay. <span class="star">★ essential</span></li>
+          <li>Payroll report: pay per mechanic for today, this month or all time.</li>
+          <li>“Car is ready” message for the client, built from the order and ready to send through WhatsApp.</li>
+        </ol>
+      </div>
+
+      <h2>B. Build and prepare your prototype</h2>
+      <ul class="checks">
+        <li><span class="box">✓</span><div>Create a prototype that opens or runs on a school computer.<small>Plain HTML, CSS and JavaScript. No installation, no internet and no server: open <span class="code">app.html</span> in any browser.</small></div></li>
+        <li><span class="box">✓</span><div>Implement the essential feature. Test it with at least one example.<small>The work order builder is complete. The demo order (below) was checked by hand: 12,000 × 40% = 4,800 ₸.</small></div></li>
+        <li><span class="box">✓</span><div>Save the source files or project link, plus evidence of your AI interactions.<small>Source folder <span class="code">naryad/</span>; version 1.0 is frozen in <span class="code">versions/v1/</span>. The prompt is recorded in section C.</small></div></li>
+        <li><span class="box">✓</span><div>Prepare to demonstrate what works, what is unfinished, and what you will build next.<small>See the three columns below (status at version 1.0).</small></div></li>
+      </ul>
+
+      <p class="q">Project link, file name or saved version (bring an offline copy if possible):</p>
+      <div class="answer">
+        <p>Website: <a href="app.html">app.html</a> (the whole folder also works offline). Saved version: <b>v1.0</b> — <a href="versions/v1/index.html">versions/v1/index.html</a>.</p>
+      </div>
+
+      <p class="q">What will you demonstrate first? Describe the input/action and expected output.</p>
+      <div class="answer">
+        <p><b>Action:</b> press “Load demo order” (client Dana Omarova, Toyota Camry 70, plate 777ABC02, mechanic Aidar at 40%), then press “Save work order”.</p>
+        <p><b>Expected output:</b> labour 12,000 ₸, parts 13,700 ₸, total 25,700 ₸, mechanic pay 4,800 ₸. The order appears in the list as WO-0001, and the Payroll tab shows 4,800 ₸ for Aidar.</p>
+      </div>
+
+      <div class="status3">
+        <div><h4>Works</h4><ul><li>Order form with live totals</li><li>Payroll by mechanic and period</li><li>Printable order and “ready” message</li></ul></div>
+        <div><h4>Unfinished</h4><ul><li>Orders disappear on reload</li><li>Wrong input is not rejected</li><li>No parts stock</li></ul></div>
+        <div><h4>Next</h4><ul><li>Input checks and saving</li><li>Voice input for works</li><li>Plate photo and stock</li></ul></div>
+      </div>
+
+      <div class="sheet-foot"><span>Quarter Project / Student assessment record</span><b>Stage 1 • Page 1 of 2</b></div>
+    </article>
+
+    <!-- ================= PAGE 2 ================= -->
+    <article class="sheet">
+      <div class="sheet-top"><span>Farabi International School / Computer Science</span><span>Grades 10–11</span></div>
+      <div class="sheet-head">
+        <div>
+          <p class="kicker">QUARTER PROJECT • 1 / 3</p>
+          <h1>Working Prototype</h1>
+          <p class="sub">Summative Assessment 1 / Evidence and scoring</p>
+        </div>
+        <div class="score-box"><small>MAX SCORE</small><b>15 pts</b></div>
+      </div>
+      <div class="fields">
+        <div class="f"><label for="st2">Student:</label><input class="u-input" id="st2" data-field="student" placeholder="Your full name"></div>
+        <div class="f"><label for="cl2">Class:</label><input class="u-input" id="cl2" data-field="class" placeholder="e.g. 10A"></div>
+        <div class="f"><label for="dt2">Date:</label><input class="u-input" id="dt2" data-field="date"></div>
+        <div class="f wide"><label for="pr2">Project:</label><input class="u-input" id="pr2" data-field="project"></div>
+      </div>
+
+      <h2>C. Record your development evidence</h2>
+      <p class="q">Write one important AI prompt (or identify it in your saved chat).</p>
+      <div class="answer">
+        <p>“Act as a front-end developer. I am building an MVP for small car workshops in Kazakhstan. Create a single-page web app in plain HTML, CSS and JavaScript, with no libraries, that runs offline from a folder. A mechanic or administrator enters the client and car plate, chooses a mechanic, and adds works from a price list and parts. The app shows labour, parts and total as they type and calculates the mechanic’s pay as a percentage of labour only. Add a list of saved orders, a payroll summary per mechanic and a ‘car is ready’ message for WhatsApp. Keep it simple and explain how I can test it.”</p>
+      </div>
+
+      <p class="q">What did the AI produce? What did you change or decide yourself?</p>
+      <div class="answer">
+        <p><b>The AI produced</b> the page layout, the calculation functions, the order list and the first version of the buttons.</p>
+        <p><b>My own decisions:</b> pay is calculated from labour only, because parts are resold and are not the mechanic’s work; amounts are whole tenge to avoid decimals; the mechanics and their rates (35–45%) sit in one list so the owner can change them; no server is needed, so the project runs on any school computer. I also checked the AI’s formula by hand with the demo order before trusting it.</p>
+      </div>
+
+      <div class="note">Pre-defense: open the prototype, show the main feature with a real example, and show your saved prompt. Explain your own decisions. A screenshot alone does not prove functionality.</div>
+
+      <h2>Teacher assessment / Leave blank until the defense</h2>
+      <div class="table-wrap">
+        <table class="t rubric">
+          <thead><tr><th style="width:21%">Criterion</th><th>Evidence required for full marks</th><th style="width:56px">Max</th><th style="width:84px">Awarded</th></tr></thead>
+          <tbody>
+            <tr><td>Idea and purpose</td><td>1: clear purpose; 1: specific problem or need.</td><td>2</td><td></td></tr>
+            <tr><td>Target audience</td><td>1: identifies users; 1: explains their needs.</td><td>2</td><td></td></tr>
+            <tr><td>Planned features</td><td>1: coherent feature list; 1: identifies essential feature.</td><td>2</td><td></td></tr>
+            <tr><td>Runnable prototype</td><td>1: opens; 1: usable starting screen; 1: independently accessible demo.</td><td>3</td><td></td></tr>
+            <tr><td>Main functionality</td><td>1: accepts input/action; 1: processes it; 1: correct output; 1: completes demo without a blocking error.</td><td>4</td><td></td></tr>
+            <tr><td>AI development evidence</td><td>1: relevant prompt; 1: explains its result and own decision.</td><td>2</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-style:italic;color:var(--muted);margin:4px 0 0;font-size:.9rem">Scoring: award partial marks for partial evidence; 0 if no evidence.</p>
+      <div class="total-bar"><span>TOTAL SCORE</span><span>________ / 15</span></div>
+      <p class="q">Teacher feedback / next steps:</p>
+      <div class="blank-line"></div><div class="blank-line"></div>
+      <div class="sig"><span>Teacher initials: <i></i></span><span>Assessment date: <i></i></span></div>
+
+      <div class="sheet-foot"><span>Quarter Project / Student assessment record</span><b>Stage 1 • Page 2 of 2</b></div>
+    </article>
+  </main>
+  <script src="js/sheet.js"></script>
+</body>
+</html>
