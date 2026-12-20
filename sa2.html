@@ -45,7 +45,7 @@
 
       <div class="note">Goal: test your prototype, find weaknesses and improve it. Ask a classmate to test the saved version from Stage 1. Record real results, including failures. A successful test is useful evidence too.</div>
       <div class="fields two">
-        <div class="f"><label for="peer">Peer tester:</label><input class="u-input" id="peer" data-field="peer" placeholder="Classmate’s name"></div>
+        <div class="f"><label for="peer">Peer tester:</label><input class="u-input" id="peer" data-field="peer" data-default="Arnur" placeholder="Classmate’s name"></div>
         <div class="f"><label for="ver">Version tested:</label><input class="u-input" id="ver" data-field="version" data-default="v1.0 (saved original)"></div>
       </div>
 
@@ -66,16 +66,12 @@
 
       <p class="q">What feedback did your peer give you?</p>
       <div class="answer">
-        <ul>
-          <li>The form is quick to understand, and the live totals and the Payroll tab are clear.</li>
-          <li>It accepted a negative quantity and an empty order without any warning.</li>
-          <li>After refreshing the page, all the orders disappeared, so it feels unsafe for real work.</li>
-        </ul>
+        <p>Arnur tested the saved version on his own and found it clear and easy to use. He said the live totals, the mechanic’s pay and the Payroll tab are easy to understand, and he had no negative comments.</p>
       </div>
 
       <p class="q">Which problem or limitation will you prioritize, and why?</p>
       <div class="answer">
-        <p>First, <b>losing orders on reload</b> (Test 5). A workshop cannot trust a tool that forgets its records, and a lost order also means lost pay data. Second, <b>missing input checks</b> (Tests 2 and 3): a negative quantity silently corrupts the total and the payroll. Both problems come directly from the failed tests and from the peer’s comments, so I fixed them before adding any new feature.</p>
+        <p>First, <b>losing orders on reload</b> (Test 5). A workshop cannot trust a tool that forgets its records, and a lost order also means lost pay data. Second, <b>missing input checks</b> (Tests 2 and 3): a negative quantity silently corrupts the total and the payroll. Both problems come directly from my own failed tests (Tests 2, 3 and 5). My peer’s feedback was positive, so it did not change these priorities, and I fixed both problems before adding any new feature.</p>
       </div>
 
       <ul class="checks">
@@ -112,13 +108,13 @@
           <tbody>
             <tr>
               <td>1.</td>
-              <td>Orders are lost when the page is reloaded (Test 5; peer: “feels unsafe for real work”).</td>
+              <td>Orders are lost when the page is reloaded (Test 5: after F5 the list was empty).</td>
               <td>Added a storage layer (<span class="code">store</span> in <span class="code">logic.js</span>). Orders and the next order number are saved to the browser’s localStorage after every save, delete or status change, and loaded at start-up. Added a Delete button with confirmation, because the list no longer clears itself on reload. A warning appears if the browser blocks storage.</td>
               <td>Saved three orders, reloaded with F5: all three orders and the payroll total (19,000 ₸) were still there. The next order was numbered WO-0004. <span class="badge pass">Pass</span></td>
             </tr>
             <tr>
               <td>2.</td>
-              <td>Invalid and empty orders are accepted (Tests 2 and 3; peer: “nothing warned me”).</td>
+              <td>Invalid and empty orders are accepted (Tests 2 and 3: bad input was saved without any warning).</td>
               <td>Added <span class="code">validate()</span>, which runs before saving. It requires a plate (5–10 letters or digits, stored in capitals) and at least one work, a whole quantity from 1 to 99, a price of 0 or more, and a phone number of 10–12 digits if one is given. Messages appear next to the faulty field, and the form keeps what the user typed.</td>
               <td>Quantity −2: “Quantity must be a whole number from 1 to 99.” and nothing saved. Empty form: “Enter the car’s licence plate.” and “Add at least one work.” and nothing saved. Plate “A!” and phone “123” were rejected as well. <span class="badge pass">Pass</span></td>
             </tr>
